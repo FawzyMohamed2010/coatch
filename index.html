@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><script>(function(){var B=40;try{var p=location.protocol,h=location.hostname;
+<meta charset="utf-8"><script>(function(){var B=42;try{var p=location.protocol,h=location.hostname;
 if(/^https?:$/.test(p)&&/(github\.io|netlify\.app|pages\.dev|vercel\.app|localhost|127\.0\.0\.1)$/i.test(h))return;
 if(sessionStorage.getItem('bc_skip'))return;
 var f=+(localStorage.getItem('bc_ov')||0);if(!f||f<=B)return;
@@ -14,7 +14,7 @@ r.onsuccess=function(){try{var g=r.result.transaction('kv').objectStore('kv').ge
 try{window.__bcHold=0;document.open();document.write(t);document.close()}catch(e){bail()}}}catch(e){bail()}};
 }catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="bc-version" content="40"><title>إمبراطورية يوسف - مدير كورة</title>
+<meta name="bc-version" content="42"><title>إمبراطورية يوسف - مدير كورة</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;background:#07070a;overflow:hidden;font-family:"Noto Sans Arabic",Tahoma,"Segoe UI",system-ui,sans-serif;color:#f5e6b0}
@@ -590,7 +590,7 @@ var VIEWS={
 cups:function(){return cupsView()},academy:function(){return academyView()},train:function(){return trainView()},
 
 settings:function(){var o='<h2>⚙️ الإعدادات</h2><div class="card"><div class="sub" style="margin-bottom:8px">اللغة</div><div class="row"><button class="sm'+(ST.lang==='ar'?' sel':'')+'" data-act="lang" data-k="ar">العربية</button><button class="sm'+(ST.lang==='en'?' sel':'')+'" data-act="lang" data-k="en">English</button></div></div>';
- o+='<div class="card"><div class="sub" style="margin-bottom:8px">🔄 '+lg('التحديثات','Updates')+' • '+lg('نسخة ','Version ')+BCV+(BCV>=40?lg(' • وصلك التحديث تلقائي ✅',' • updated automatically ✅'):'')+'</div><button class="sm" data-act="chkupd">'+lg('افحص التحديثات','Check for updates')+'</button><div class="sub" id="swst" style="margin-top:10px">'+swTxt()+'</div></div>';
+ o+='<div class="card" data-nav="store" style="text-align:center">🛒 '+lg('المتجر','Store')+'</div><div class="card" data-nav="devinfo" style="text-align:center">👨‍💻 '+lg('معلومات المطور','Developer info')+'</div>';o+='<div class="card"><div class="sub" style="margin-bottom:8px">🔄 '+lg('التحديثات','Updates')+' • '+lg('نسخة ','Version ')+BCV+(BCV>=40?lg(' • وصلك التحديث تلقائي ✅',' • updated automatically ✅'):'')+'</div><button class="sm" data-act="chkupd">'+lg('افحص التحديثات','Check for updates')+'</button><div class="sub" id="swst" style="margin-top:10px">'+swTxt()+'</div></div>';
  o+='<div class="card"><div class="sub" style="margin-bottom:8px">🎵 '+lg('الموسيقى','Music')+'</div><div class="row"><button class="sm'+(ST.mus?' sel':'')+'" data-act="mus" data-k="1">'+lg('شغّال','On')+'</button><button class="sm'+(!ST.mus?' sel':'')+'" data-act="mus" data-k="0">'+lg('مقفول','Off')+'</button></div><div class="sub" style="margin:8px 0">'+lg('الصوت','Volume')+'</div><div class="row">'+[20,40,60,80,100].map(function(v){return '<button class="sm'+(ST.vol===v?' sel':'')+'" data-act="vol" data-k="'+v+'">'+v+'%</button>'}).join('')+'</div><div class="sub" style="font-size:11px;margin-top:6px">'+lg('موسيقى مؤلفة جوه اللعبة نفسها (مش أغاني جاهزة)، وبتهدى شوية وقت الماتش. بتشتغل بعد أول لمسة.','Original music generated inside the game (no songs). It gets calmer during matches. Starts after your first tap.')+'</div></div>';
  o+='<div class="card"><div class="sub" style="margin-bottom:8px">طول الماتش</div><div class="row">';[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].forEach(function(n){o+='<button class="sm'+(ST.len===n?' sel':'')+'" data-act="mlen" data-k="'+n+'">'+n+' دقايق</button>'});
  o+='</div><div class="sub" style="margin-top:8px">الماتش بياخد في الحقيقة حوالي '+ST.len+' دقيقة. تقدر تتخطاه في أي وقت.</div></div><div class="card"><div class="sub" style="margin-bottom:8px">حفظ اللعبة</div><div class="row"><button class="sm" data-act="exp">📤 تصدير الحفظ</button><button class="sm" data-act="imp">📥 استيراد الحفظ</button></div><div class="sub" style="margin-top:8px">الحفظ بيحفظ موسمك وفلوسك وتشكيلتك وانتقالاتك واللغة.</div></div><div class="row" style="justify-content:center;margin-top:10px"><button data-act="how">❓ شرح اللعبة</button> <button data-act="credits">📷 حقوق الصور</button> <button data-act="dev">ℹ️ معلومات المطور</button></div><div class="sub" style="text-align:center;margin-top:10px">الإعدادات بتتحفظ تلقائي.</div>';return o},
@@ -613,7 +613,7 @@ lineup:function(){fixSlots();var l=LU(),f=FORM[l.f],st=strength(),o='<div class=
  o+='</div><div class="rest"><div class="row" style="margin-bottom:6px">';
  for(var k in FORM)o+='<button class="sm'+(l.f===k?' sel':'')+'" data-act="form" data-k="'+k+'">'+FORM[k].n+'</button>';
  o+='<button class="sm" data-act="auto">تلقائي ⚡</button><span class="pill">التقييم '+st.ovr+'</span></div>';
- o+='<div class="sub" style="margin-bottom:6px">اضغط مكان على الملعب وبعدين اضغط لاعب عشان تحطه. الأخضر = مختار. اللاعب في غير مركزه تقييمه بيقل.</div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">';
+ o+='<div class="sub" style="margin-bottom:6px">اضغط مكان على الملعب وبعدين اضغط لاعب عشان تحطه. الأخضر = مختار. أو اسحب لاعب فوق التاني عشان تبدّلهم. اللاعب في غير مركزه تقييمه بيقل.</div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">';
  owned().sort(function(a,b){return 'GK D M F'.split(' ').indexOf(a.pos)-'GK D M F'.split(' ').indexOf(b.pos)||b.r-a.r}).forEach(function(p){var inl=l.slots.indexOf(p.id)>=0,pk=sel&&sel.t==='p'&&sel.v===p.id;
   o+='<div class="pl '+(pk?'pick':inl?'in':'')+'" data-act="lp" data-id="'+p.id+'">'+avatar(p)+'<div class="in2"><div class="nm">'+p.name.split(' ').slice(-1)[0]+'</div><div class="sub"><span class="bd '+p.pos+'">'+POSN[p.pos]+'</span>'+(inl?' أساسي':' بديل')+'</div></div><div class="rt">'+p.r+'</div></div>'});
  return o+'</div></div></div>'},
@@ -1150,7 +1150,7 @@ document.addEventListener('visibilitychange',function(){try{if(!started)return;i
 return {apply:apply,dbg:function(){return {started:started,state:ctx&&ctx.state,t:ctx&&ctx.currentTime,step:step,g:mg&&mg.gain.value,calm:calm()}}}})();
 
 // ===== Update check + what's new =====
-var BCV=40;
+var BCV=42;
 function bcBanner(){if($('updb'))return;var d=document.createElement('div');d.id='updb';d.style.cssText='position:fixed;left:10px;right:10px;bottom:76px;z-index:70;background:linear-gradient(#17315a,#0b1930);border:1.5px solid #2ee59d;border-radius:16px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.6);display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#e6eefc;font-size:14px';d.innerHTML='<span style="flex:1;min-width:150px">🔔 '+lg('فيه نسخة جديدة من اللعبة','A new version of the game is available')+'</span><button class="sm" id="updgo" style="background:linear-gradient(#35efaa,#12b476);color:#04261a;border-color:#a8ffd9">'+lg('حدّث دلوقتي','Update now')+'</button><button class="sm" id="updno">'+lg('بعدين','Later')+'</button>';document.body.appendChild(d);$('updno').onclick=function(){d.remove()};$('updgo').onclick=function(){try{save()}catch(e){}if(bcBundled()){location.reload();return}var u=location.href.split('#')[0].split('?')[0];var go=function(){try{location.replace(u+'?u='+Date.now())}catch(e){location.reload()}};go()}}
 
 var BC_GH='https://fawzymohamed2010.github.io/coatch/index.html';
@@ -1195,7 +1195,99 @@ function expTip(){try{
  localStorage.setItem('bc_exp37','1');
  openOv('<h2 style="text-align:center">📤 صدّر حفظك قبل التحديث</h2><div class="card" style="line-height:1.9">'+lg('الحفظ القديم مش بينتقل لوحده لما تنقل لنسخة جديدة من التطبيق. اضغط "تصدير الحفظ" وانسخ الكود واحفظه عندك (في واتساب مثلاً)، وبعد ما تثبت النسخة الجديدة افتح "استيراد الحفظ" والصق الكود.','Your old save does not carry over by itself to a new build of the app. Tap "Export save", copy the code and keep it, then paste it into "Import save" in the new build.')+'</div><div class="row" style="justify-content:center;margin-top:10px"><button class="go" data-act="exp">'+lg('تصدير الحفظ دلوقتي','Export my save now')+'</button><button data-act="closeov">'+lg('تمام، فهمت','Got it')+'</button></div>');
 }catch(e){}}
-function whatsNew(){try{var k='cr7mgr_lastver',lv=+(localStorage.getItem(k)||0);localStorage.setItem(k,String(BCV));if(lv&&lv<BCV&&S&&!S.fresh){openOv('<h2 style="text-align:center">🎉 '+lg('جديد في نسخة ','New in version ')+BCV+'</h2><div class="card" style="line-height:1.9">'+lg('🎉 التحديث التلقائي اشتغل! النسخة دي نزلت لوحدها من GitHub من غير ما تبني APK جديد. شوف سطر النسخة في الإعدادات. وكل حاجة من نسخة 39 زي ما هي.','🎉 Auto-update worked! This build downloaded itself from GitHub without a new APK. See the version line in Settings. Everything from version 39 is unchanged.')+'</div><div class="row" style="justify-content:center;margin-top:12px"><button class="go" data-act="closeov">'+lg('تمام','OK')+'</button></div>')}}catch(e){}}
+
+/* ===== v41: drag and drop in lineup ===== */
+(function(){
+var st=document.createElement('style');st.textContent='.slot{touch-action:none;-webkit-user-select:none;user-select:none}.dsrc{opacity:.35}.slot.dtg svg{border-color:#fff!important;box-shadow:0 0 0 4px #ffd24a,0 0 14px #ffd24a;transform:scale(1.18)}.pl.dtg{outline:3px solid #ffd24a;outline-offset:-2px}#dgh{position:fixed;z-index:99990;pointer-events:none;transform:translate(-50%,-60%) scale(1.15);opacity:.95;filter:drop-shadow(0 6px 8px rgba(0,0,0,.6))}#dgh .slot{position:static;transform:none;width:64px}#dgh .pl{width:170px;background:#17315a;border-radius:10px}#dgh .spr{width:210px;background:#17315a;border-radius:8px}.spr.dtg{outline:3px solid #ffd24a;outline-offset:-2px}';
+document.head.appendChild(st);
+var rec=null,dg=null,sup=0;
+function clean(){if(rec&&rec.tm)clearTimeout(rec.tm);var g=document.getElementById('dgh');if(g)g.remove();var q=document.querySelectorAll('.dtg,.dsrc');for(var i=0;i<q.length;i++){q[i].classList.remove('dtg');q[i].classList.remove('dsrc')}rec=null;dg=null}
+function tgt(x,y){var e=document.elementFromPoint(x,y);return e&&e.closest?e.closest('.slot[data-i],.pl[data-act="lp"],#subp .spr'):null}
+function begin(x,y){if(!rec||dg)return;dg=rec;var el=rec.el,g=document.createElement('div');g.id='dgh';var c=el.cloneNode(true);c.removeAttribute('data-act');c.classList.remove('pick');g.appendChild(c);document.body.appendChild(g);el.classList.add('dsrc');mv(x,y);try{if(navigator.vibrate)navigator.vibrate(15)}catch(e){}}
+function mv(x,y){var g=document.getElementById('dgh');if(g){g.style.left=x+'px';g.style.top=y+'px'}var old=document.querySelectorAll('.dtg');for(var i=0;i<old.length;i++)old[i].classList.remove('dtg');var t=tgt(x,y);if(t&&t!==dg.el&&ok(dg,t))t.classList.add('dtg')}
+function ok(d,t){if(d.kind==='m')return t.classList.contains('spr')&&t.dataset.act!==d.el.dataset.act;if(t.classList.contains('spr'))return false;return !(d.kind==='p'&&t.getAttribute('data-act')==='lp')}
+document.addEventListener('pointerdown',function(e){
+ if(e.pointerType==='mouse'&&e.button!==0)return;
+ var sr=e.target.closest?e.target.closest('#subp .spr'):null;
+ if(sr){if(typeof M==='undefined'||!M||M.done||M.subs>=5)return;clean();rec={el:sr,kind:'m',x:e.clientX,y:e.clientY,id:e.pointerId};rec.tm=setTimeout(function(){begin(rec.x,rec.y)},250);return}
+ if(typeof tab==='undefined'||tab!=='lineup')return;
+ var ov=document.getElementById('ov');if(ov&&ov.classList.contains('show'))return;
+ var el=e.target.closest?e.target.closest('.slot[data-i],.pl[data-act="lp"]'):null;if(!el)return;
+ clean();var kind=el.classList.contains('slot')?'s':'p';
+ rec={el:el,kind:kind,x:e.clientX,y:e.clientY,id:e.pointerId};
+ if(kind==='p'){rec.tm=setTimeout(function(){begin(rec.x,rec.y)},300)}
+},true);
+document.addEventListener('pointermove',function(e){
+ if(!rec||e.pointerId!==rec.id)return;var dx=e.clientX-rec.x,dy=e.clientY-rec.y,d=Math.sqrt(dx*dx+dy*dy);
+ if(!dg){if(rec.kind==='s'&&d>7){begin(e.clientX,e.clientY)}else if(rec.kind!=='s'&&d>12){clean()}return}
+ mv(e.clientX,e.clientY);e.preventDefault()
+},true);
+document.addEventListener('touchmove',function(e){if(dg)e.preventDefault()},{passive:false,capture:true});
+document.addEventListener('pointerup',function(e){
+ if(!rec||e.pointerId!==rec.id)return;
+ if(!dg){clean();return}
+ var t=tgt(e.clientX,e.clientY),src=dg,did=false;
+ try{
+  if(src.kind==='m'){if(t&&t!==src.el&&ok(src,t)){var a1=src.el.dataset.act==='subout'?src.el:t,b1=src.el.dataset.act==='subin'?src.el:t;M.so=+a1.dataset.id;M.si=+b1.dataset.id;subMark();subGo();sup=Date.now();clean();return}sup=Date.now();clean();return}
+  var l=LU();
+  if(t&&t!==src.el){
+   if(src.kind==='s'){var i=+src.el.dataset.i;
+    if(t.classList.contains('slot')){var j=+t.dataset.i,tmp=l.slots[i];l.slots[i]=l.slots[j];l.slots[j]=tmp;save();did=true}
+    else{var pid=+t.dataset.id;place(i,pid);did=true}
+   }else if(t.classList.contains('slot')){place(+t.dataset.i,+src.el.dataset.id);did=true}
+  }}catch(er){}
+ sup=Date.now();clean();
+ if(did){sel=null;render.keep=1;render()}
+},true);
+document.addEventListener('pointercancel',function(){if(dg)sup=Date.now();clean()},true);
+document.addEventListener('click',function(e){if(Date.now()-sup<450){e.stopPropagation();e.preventDefault()}},true);
+document.addEventListener('contextmenu',function(e){if(dg||rec)e.preventDefault()});
+})();
+
+/* ===== v41: store (gift codes + coin exchange, in-game only) ===== */
+/* Edit the codes here. c = coins, m = money in millions of euro (in-game money only). Each code works once per save. */
+var STORE_CODES={'YOUSSEFCR7':{m:10},'FAWZY2010':{m:10},'COINS100':{c:100},'COINS500':{c:500}};
+/* Exchange tiers: cost in coins, reward in-game only. */
+var STORE_TIERS=[{c:100,m:10},{c:400,m:50},{c:1000,m:150},{c:150,heal:1}];
+function stCoins(){return Math.max(0,Math.floor(+(S&&S.coins)||0))}
+function stView(){var cn=stCoins();
+ var o='<h2>🛒 '+lg('المتجر','Store')+'</h2><div class="card" style="text-align:center"><div class="sub">'+lg('عملاتك','Your coins')+'</div><div style="font-size:30px;font-weight:900;color:#ffd24a">🪙 '+cn+'</div></div>';
+ o+='<h3>🎁 '+lg('كود هدية','Gift code')+'</h3><div class="card"><div class="row" style="flex-wrap:nowrap;gap:6px"><input id="stcode" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" placeholder="'+lg('اكتب الكود هنا','Enter code')+'" style="flex:1;min-width:0;background:#0b1930;color:#fff;border:1.5px solid #2e4f86;border-radius:10px;padding:10px;font-size:16px;text-transform:uppercase"><button class="go" data-act="stcode">'+lg('استلم','Redeem')+'</button></div><div class="sub" style="margin-top:6px">'+lg('كل كود بيشتغل مرة واحدة في الحفظ ده. العملات والفلوس جوه اللعبة بس.','Each code works once per save. Coins and money are in-game only.')+'</div></div>';
+ o+='<h3>🔁 '+lg('استبدال العملات','Exchange coins')+'</h3><div class="card">';
+ STORE_TIERS.forEach(function(t,i){var ok=cn>=t.c,txt=t.heal?'🩹 '+lg('علاج كل المصابين في فريقك','Heal all injured players'):'💶 '+lg('فلوس للنادي: ','Club money: ')+'+'+t.m+' م€';
+  o+='<div class="row" style="flex-wrap:nowrap;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #ffffff14"><div style="flex:1;font-size:14px">'+txt+'</div><button class="sm'+(ok?'':' ')+'" '+(ok?'':'disabled style="opacity:.45" ')+'data-act="stx" data-k="'+i+'">🪙 '+t.c+'</button></div>'});
+ o+='</div><div class="sub" style="text-align:center;margin-top:6px">'+lg('كل حاجة هنا جوه اللعبة بس، مفيش فلوس حقيقية.','Everything here is in-game only, no real money.')+'</div><div class="card" data-nav="devinfo" style="text-align:center;margin-top:10px">👨‍💻 '+lg('معلومات المطور • الأكواد','Developer info • codes')+'</div>';return o}
+VIEWS.store=stView;
+var _he=homeExtra;homeExtra=function(){return _he()+'<div class="card" data-nav="store" style="margin-top:8px;text-align:center">🛒 '+lg('المتجر','Store')+' • 🪙 '+stCoins()+'</div>'};
+document.addEventListener('click',function(e){
+ var a=e.target.closest?e.target.closest('[data-act="stcode"],[data-act="stx"]'):null;if(!a||!S)return;e.stopPropagation();e.preventDefault();
+ if(a.dataset.act==='stcode'){var inp=$('stcode'),c=((inp&&inp.value)||'').replace(/\s+/g,'').toUpperCase();if(!c){toast(lg('اكتب الكود الأول','Enter a code first'));return}
+  var d=STORE_CODES[c];if(!d){toast(lg('الكود غلط','Invalid code'));return}
+  S.codes=S.codes||{};if(S.codes[c]){toast(lg('الكود ده اتستخدم قبل كده','Code already used'));return}
+  S.codes[c]=1;var got=[];if(d.c){S.coins=stCoins()+d.c;got.push('🪙 '+d.c)}if(d.m){S.bud[S.me]+=d.m;got.push('💶 '+d.m+' م€')}
+  save();toast(lg('اتفعّل: ','Redeemed: ')+got.join(' + '));render.keep=1;render();return}
+ var t=STORE_TIERS[+a.dataset.k];if(!t)return;if(stCoins()<t.c){toast(lg('عملاتك مش كفاية','Not enough coins'));return}
+ if(t.heal){var n=0;Object.keys(S.inj||{}).forEach(function(k){if(S.club[k]===S.me){delete S.inj[k];n++}});if(!n){toast(lg('مفيش مصابين عندك','No injured players'));return}S.coins=stCoins()-t.c;save();toast(lg('اتعالج '+n+' لاعب','Healed '+n+' player(s)'))}
+ else{S.coins=stCoins()-t.c;S.bud[S.me]+=t.m;save();toast(lg('+'+t.m+' م€ للنادي','+'+t.m+'m to the club'))}
+ render.keep=1;render()},true);
+
+/* ===== v42: developer info page ===== */
+(function(){
+var st=document.createElement('style');st.textContent='.dvav{width:92px;height:92px;border-radius:50%;margin:6px auto 10px;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:#2a1a00;background:linear-gradient(#ffe27a,#e2a812);border:3px solid #fff3b0;box-shadow:0 0 0 4px #ffd24a55,0 8px 20px rgba(0,0,0,.5)}.dvchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}.dvchip{background:linear-gradient(#3a2c0a,#241a05);color:#ffd24a;border:1.5px solid #ffd24a;border-radius:999px;padding:9px 16px;font-size:16px;font-weight:900;letter-spacing:1px;direction:ltr;cursor:pointer;font-family:inherit}.dvchip:active{transform:scale(.96)}.dvchip small{display:block;font-size:10px;font-weight:700;letter-spacing:0;color:#e9d18a;direction:rtl}';
+document.head.appendChild(st);
+function codeSub(d){var a=[];if(d.c)a.push('🪙 '+d.c);if(d.m)a.push('💶 '+d.m+' م€');return a.join(' + ')}
+VIEWS.devinfo=function(){
+ var o='<div class="card" style="text-align:center;padding-top:14px"><div class="dvav">ف</div><div style="font-size:24px;font-weight:900;color:#ffd24a">'+lg('فوزي','Fawzy')+'</div><div class="sub">'+lg('مطوّر اللعبة','Game developer')+'</div></div>';
+ o+='<div class="card" style="line-height:1.9;text-align:center">'+lg('أهلاً بيك! اللعبة دي اتعملت بحب علشان الكورة، وبحدّثها كل شوية. لو عجبتك ابعتها لصحابك، ولو عندك فكرة قولّي. استمتع باللعب!','Welcome! This game is made with love for football and I keep updating it. If you like it, share it with your friends, and tell me your ideas. Enjoy!')+'</div>';
+ o+='<h3 style="text-align:center">🎁 '+lg('أكواد الهدايا','Gift codes')+'</h3><div class="card"><div class="sub" style="text-align:center">'+lg('اضغط على الكود عشان يتنسخ ويتحط في المتجر','Tap a code to copy it and fill it in the store')+'</div><div class="dvchips">';
+ Object.keys(STORE_CODES).forEach(function(k){var d=STORE_CODES[k],used=S&&S.codes&&S.codes[k];o+='<button class="dvchip" data-act="dvchip" data-k="'+k+'"'+(used?' style="opacity:.5"':'')+'>'+k+'<small>'+(used?lg('اتستخدم','Used'):codeSub(d))+'</small></button>'});
+ o+='</div></div><div class="row" style="justify-content:center;gap:8px;margin-top:8px"><button class="go" data-nav="store">🛒 '+lg('المتجر','Store')+'</button><button data-nav="settings">⚙️ '+lg('الإعدادات','Settings')+'</button></div>';
+ o+='<div class="sub" style="text-align:center;margin-top:14px">'+lg('المدرب الأفضل','Best Coach')+' • '+lg('فريق فـوزي','Fawzy Team')+' • '+lg('نسخة ','Version ')+BCV+'</div>';return o};
+function cp(t){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).catch(function(){});return}}catch(e){}try{var ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;left:-999px;top:0';document.body.appendChild(ta);ta.focus();ta.select();document.execCommand('copy');ta.remove()}catch(e){}}
+document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('[data-act="dvchip"]'):null;if(!a||!S)return;e.stopPropagation();e.preventDefault();
+ var c=a.dataset.k;cp(c);tab='store';sel=null;render();$('view').scrollTop=0;var i=$('stcode');if(i)i.value=c;toast(lg('اتنسخ الكود ',"Code copied ")+c)},true);
+})();
+function whatsNew(){try{var k='cr7mgr_lastver',lv=+(localStorage.getItem(k)||0);localStorage.setItem(k,String(BCV));if(lv&&lv<BCV&&S&&!S.fresh){openOv('<h2 style="text-align:center">🎉 '+lg('جديد في نسخة ','New in version ')+BCV+'</h2><div class="card" style="line-height:1.9">'+lg('👨‍💻 صفحة "معلومات المطور" جديدة (من الإعدادات أو المتجر) فيها أكواد الهدايا، تضغط على الكود يتنسخ ويتحط في المتجر. وكل حاجة من نسخة 41 زي ما هي.','👨‍💻 New "Developer info" page (from Settings or the Store) with the gift codes: tap a code to copy it and fill the store box. Everything from version 41 is unchanged.')+'</div><div class="row" style="justify-content:center;margin-top:12px"><button class="go" data-act="closeov">'+lg('تمام','OK')+'</button></div>')}}catch(e){}}
 /* ===== MP: shared same-WiFi (WebRTC, no server) + menu module ===== */
 var MP=(function(){
 var css='.mpm{margin:14px 0}.mpm .mr{display:flex;gap:10px;margin:10px 0}.mpm button{flex:1;border:0;border-radius:18px;padding:16px 8px;font-size:19px;font-weight:900;font-family:inherit;color:#fff;box-shadow:0 5px 0 #0006,0 8px 14px #0005;cursor:pointer}'
