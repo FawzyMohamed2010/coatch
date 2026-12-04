@@ -1,9 +1,20 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script>(function(){var B=40;try{var p=location.protocol,h=location.hostname;
+if(/^https?:$/.test(p)&&/(github\.io|netlify\.app|pages\.dev|vercel\.app|localhost|127\.0\.0\.1)$/i.test(h))return;
+if(sessionStorage.getItem('bc_skip'))return;
+var f=+(localStorage.getItem('bc_ov')||0);if(!f||f<=B)return;
+if(localStorage.getItem('bc_try')==String(f)&&localStorage.getItem('bc_ok')!=String(f)){localStorage.setItem('bc_bad',String(f));localStorage.removeItem('bc_ov');localStorage.removeItem('bc_try');return}
+var bail=function(){try{sessionStorage.setItem('bc_skip','1')}catch(e){}location.reload()};
+localStorage.setItem('bc_try',String(f));
+window.__bcHold=1;
+var r=indexedDB.open('bcfz',1);r.onupgradeneeded=function(){r.result.createObjectStore('kv')};r.onerror=bail;
+r.onsuccess=function(){try{var g=r.result.transaction('kv').objectStore('kv').get('html');g.onerror=bail;g.onsuccess=function(){var t=g.result;if(typeof t!=='string'||t.length<300000||t.indexOf('name="bc-version" content="'+f+'"')<0||t.indexOf('</html>')<0){localStorage.removeItem('bc_ov');bail();return}
+try{window.__bcHold=0;document.open();document.write(t);document.close()}catch(e){bail()}}}catch(e){bail()}};
+}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="bc-version" content="38"><title>إمبراطورية يوسف - مدير كورة</title>
+<meta name="bc-version" content="40"><title>إمبراطورية يوسف - مدير كورة</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;background:#07070a;overflow:hidden;font-family:"Noto Sans Arabic",Tahoma,"Segoe UI",system-ui,sans-serif;color:#f5e6b0}
@@ -193,7 +204,7 @@ h2,h3{color:#7ff0c3}
 </div>
 <div id="ov"></div>
 <div id="toast"></div><input type="file" id="pf" accept="image/*" style="display:none">
-<script>
+<script type="text/bcg" id="bcg1">
 (function(){
 'use strict';
 var ST={lang:'ar',len:10,mus:1,vol:50};try{var _x=JSON.parse(localStorage.getItem('cr7mgr_set')||'null');if(_x){if(_x.lang==='en')ST.lang='en';if((_x.len>=1&&_x.len<=15))ST.len=_x.len;if(_x.mus===0)ST.mus=0;if(_x.vol>=0&&_x.vol<=100)ST.vol=_x.vol}}catch(e){}
@@ -579,7 +590,7 @@ var VIEWS={
 cups:function(){return cupsView()},academy:function(){return academyView()},train:function(){return trainView()},
 
 settings:function(){var o='<h2>⚙️ الإعدادات</h2><div class="card"><div class="sub" style="margin-bottom:8px">اللغة</div><div class="row"><button class="sm'+(ST.lang==='ar'?' sel':'')+'" data-act="lang" data-k="ar">العربية</button><button class="sm'+(ST.lang==='en'?' sel':'')+'" data-act="lang" data-k="en">English</button></div></div>';
- o+='<div class="card"><div class="sub" style="margin-bottom:8px">🔄 '+lg('التحديثات','Updates')+' • '+lg('نسخة ','Version ')+BCV+'</div><button class="sm" data-act="chkupd">'+lg('افحص التحديثات','Check for updates')+'</button><div class="sub" id="swst" style="margin-top:10px">'+swTxt()+'</div></div>';
+ o+='<div class="card"><div class="sub" style="margin-bottom:8px">🔄 '+lg('التحديثات','Updates')+' • '+lg('نسخة ','Version ')+BCV+(BCV>=40?lg(' • وصلك التحديث تلقائي ✅',' • updated automatically ✅'):'')+'</div><button class="sm" data-act="chkupd">'+lg('افحص التحديثات','Check for updates')+'</button><div class="sub" id="swst" style="margin-top:10px">'+swTxt()+'</div></div>';
  o+='<div class="card"><div class="sub" style="margin-bottom:8px">🎵 '+lg('الموسيقى','Music')+'</div><div class="row"><button class="sm'+(ST.mus?' sel':'')+'" data-act="mus" data-k="1">'+lg('شغّال','On')+'</button><button class="sm'+(!ST.mus?' sel':'')+'" data-act="mus" data-k="0">'+lg('مقفول','Off')+'</button></div><div class="sub" style="margin:8px 0">'+lg('الصوت','Volume')+'</div><div class="row">'+[20,40,60,80,100].map(function(v){return '<button class="sm'+(ST.vol===v?' sel':'')+'" data-act="vol" data-k="'+v+'">'+v+'%</button>'}).join('')+'</div><div class="sub" style="font-size:11px;margin-top:6px">'+lg('موسيقى مؤلفة جوه اللعبة نفسها (مش أغاني جاهزة)، وبتهدى شوية وقت الماتش. بتشتغل بعد أول لمسة.','Original music generated inside the game (no songs). It gets calmer during matches. Starts after your first tap.')+'</div></div>';
  o+='<div class="card"><div class="sub" style="margin-bottom:8px">طول الماتش</div><div class="row">';[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].forEach(function(n){o+='<button class="sm'+(ST.len===n?' sel':'')+'" data-act="mlen" data-k="'+n+'">'+n+' دقايق</button>'});
  o+='</div><div class="sub" style="margin-top:8px">الماتش بياخد في الحقيقة حوالي '+ST.len+' دقيقة. تقدر تتخطاه في أي وقت.</div></div><div class="card"><div class="sub" style="margin-bottom:8px">حفظ اللعبة</div><div class="row"><button class="sm" data-act="exp">📤 تصدير الحفظ</button><button class="sm" data-act="imp">📥 استيراد الحفظ</button></div><div class="sub" style="margin-top:8px">الحفظ بيحفظ موسمك وفلوسك وتشكيلتك وانتقالاتك واللغة.</div></div><div class="row" style="justify-content:center;margin-top:10px"><button data-act="how">❓ شرح اللعبة</button> <button data-act="credits">📷 حقوق الصور</button> <button data-act="dev">ℹ️ معلومات المطور</button></div><div class="sub" style="text-align:center;margin-top:10px">الإعدادات بتتحفظ تلقائي.</div>';return o},
@@ -1139,21 +1150,31 @@ document.addEventListener('visibilitychange',function(){try{if(!started)return;i
 return {apply:apply,dbg:function(){return {started:started,state:ctx&&ctx.state,t:ctx&&ctx.currentTime,step:step,g:mg&&mg.gain.value,calm:calm()}}}})();
 
 // ===== Update check + what's new =====
-var BCV=38;
-function bcBanner(){if($('updb'))return;var d=document.createElement('div');d.id='updb';d.style.cssText='position:fixed;left:10px;right:10px;bottom:76px;z-index:70;background:linear-gradient(#17315a,#0b1930);border:1.5px solid #2ee59d;border-radius:16px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.6);display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#e6eefc;font-size:14px';d.innerHTML='<span style="flex:1;min-width:150px">🔔 '+lg('فيه نسخة جديدة من اللعبة','A new version of the game is available')+'</span><button class="sm" id="updgo" style="background:linear-gradient(#35efaa,#12b476);color:#04261a;border-color:#a8ffd9">'+lg('حدّث دلوقتي','Update now')+'</button><button class="sm" id="updno">'+lg('بعدين','Later')+'</button>';document.body.appendChild(d);$('updno').onclick=function(){d.remove()};$('updgo').onclick=function(){try{save()}catch(e){}var u=location.href.split('#')[0].split('?')[0];var go=function(){try{location.replace(u+'?u='+Date.now())}catch(e){location.reload()}};go()}}
-function bcVer(onOk,onErr){var u=location.href.split('#')[0].split('?')[0],t=Date.now();
+var BCV=40;
+function bcBanner(){if($('updb'))return;var d=document.createElement('div');d.id='updb';d.style.cssText='position:fixed;left:10px;right:10px;bottom:76px;z-index:70;background:linear-gradient(#17315a,#0b1930);border:1.5px solid #2ee59d;border-radius:16px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.6);display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#e6eefc;font-size:14px';d.innerHTML='<span style="flex:1;min-width:150px">🔔 '+lg('فيه نسخة جديدة من اللعبة','A new version of the game is available')+'</span><button class="sm" id="updgo" style="background:linear-gradient(#35efaa,#12b476);color:#04261a;border-color:#a8ffd9">'+lg('حدّث دلوقتي','Update now')+'</button><button class="sm" id="updno">'+lg('بعدين','Later')+'</button>';document.body.appendChild(d);$('updno').onclick=function(){d.remove()};$('updgo').onclick=function(){try{save()}catch(e){}if(bcBundled()){location.reload();return}var u=location.href.split('#')[0].split('?')[0];var go=function(){try{location.replace(u+'?u='+Date.now())}catch(e){location.reload()}};go()}}
+
+var BC_GH='https://fawzymohamed2010.github.io/coatch/index.html';
+function bcBundled(){return !(/^https?:$/.test(location.protocol)&&/(github\.io|netlify\.app|pages\.dev|vercel\.app|localhost|127\.0\.0\.1)$/i.test(location.hostname))}
+function bcSrc(){return bcBundled()?(localStorage.getItem('bc_src')||BC_GH):location.href.split('#')[0].split('?')[0]}
+function bcIdbPut(v,cb){try{var r=indexedDB.open('bcfz',1);r.onupgradeneeded=function(){r.result.createObjectStore('kv')};r.onerror=function(){cb(false)};r.onsuccess=function(){try{var tx=r.result.transaction('kv','readwrite');tx.objectStore('kv').put(v,'html');tx.oncomplete=function(){cb(true)};tx.onerror=tx.onabort=function(){cb(false)}}catch(e){cb(false)}}}catch(e){cb(false)}}
+function bcDownload(n,cb){if(bcDownload.busy){cb(false);return}bcDownload.busy=1;var fin=function(ok){bcDownload.busy=0;cb(ok)};try{fetch(bcSrc()+'?c='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var m=t.match(/name="bc-version" content="(\d+)"/);if(!m||+m[1]!==n||t.length<300000||t.indexOf('</html>')<0||t.indexOf('var BCV='+n)<0){fin(false);return}bcIdbPut(t,function(ok){if(ok)localStorage.setItem('bc_ov',String(n));fin(ok)})}).catch(function(){fin(false)})}catch(e){fin(false)}}
+function bcFound(n,manual){if(!bcBundled()){bcBanner();return}
+ if(+(localStorage.getItem('bc_bad')||0)===n){if(manual)toast(lg('النسخة الجديدة مش شغالة على جهازك، اتجاهلت','The new version failed on this device, skipped'));return}
+ if(+(localStorage.getItem('bc_ov')||0)>=n){bcBanner();return}
+ bcDownload(n,function(ok){if(ok)bcBanner();else if(manual)toast(lg('مقدرتش أنزّل التحديث','Could not download the update'))})}
+function bcVer(onOk,onErr){var u=bcSrc(),t=Date.now();
  var full=function(){fetch(u+'?c='+t,{cache:'no-store'}).then(function(r){return r.text()}).then(onOk,onErr)};
  try{fetch(u+'?c='+t,{cache:'no-store',headers:{Range:'bytes=0-8191'}}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(x){if(x.indexOf('bc-version')<0){full();return}onOk(x)},function(){full()})}catch(e){full()}}
-function bcCheck(manual){try{if(!/^https?:/.test(location.protocol)){if(manual)toast(lg('الفحص بيشتغل لما اللعبة تتفتح من الرابط على النت','Update check works only when the game is opened from its web link'));return}
+function bcCheck(manual){try{if(!bcBundled()&&!/^https?:/.test(location.protocol)){return}if(navigator.onLine===false){if(manual)toast(lg('مفيش إنترنت دلوقتي','No internet right now'));return}
  bcCheck.last=Date.now();
- bcVer(function(t){var m=t.match(/name="bc-version" content="(\d+)"/);if(m&&+m[1]>BCV)bcBanner();else if(manual)toast(lg('أنت على آخر نسخة (','You have the latest version (')+BCV+')')},function(){if(manual)toast(lg('مفيش إنترنت دلوقتي','No internet right now'))})}catch(e){}}
+ bcVer(function(t){var m=t.match(/name="bc-version" content="(\d+)"/);if(m&&+m[1]>BCV)bcFound(+m[1],manual);else if(manual)toast(lg('أنت على آخر نسخة (','You have the latest version (')+BCV+')')},function(){if(manual)toast(lg('مفيش إنترنت دلوقتي','No internet right now'))})}catch(e){}}
 bcCheck.last=0;
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-bcCheck.last>600000){bcCheck()}});
 setInterval(function(){if(document.hidden)return;if(navigator.onLine===false)return;bcCheck()},240000);
 
 var bcSW={st:'pending'};
 function swInit(){try{
- if(!/^https?:/.test(location.protocol)){bcSW.st='file';return}
+ if(bcBundled()){bcSW.st='bundled';return}
  if(!('serviceWorker' in navigator)){bcSW.st='nosup';return}
  navigator.serviceWorker.register('sw.js').then(function(){bcSW.st='reg';swPoll()},function(){bcSW.st='fail'});
 }catch(e){bcSW.st='fail'}}
@@ -1161,7 +1182,7 @@ function swPoll(){try{
  if(!window.caches){bcSW.st='nosup';return}
  caches.keys().then(function(ks){var k=ks.filter(function(x){return x.indexOf('bc-sw')===0})[0];if(!k)return;return caches.open(k).then(function(c){return c.keys()}).then(function(rs){if(rs&&rs.length)bcSW.st='ready'})}).catch(function(){})
 }catch(e){}}
-function swTxt(){var m={pending:['⏳','بيجهز الأوفلاين... خليك على النت شوية','Preparing offline...'],reg:['⏳','بيجهز الأوفلاين... خليك على النت شوية','Preparing offline...'],ready:['✅','جاهز: تقدر تلعب من غير نت','Ready: you can play without internet'],file:['⚪','مش متاح هنا (افتح اللعبة من الرابط)','Not available here (open from the web link)'],nosup:['❌','المتصفح ده مش بيدعم الأوفلاين','This browser does not support offline'],fail:['❌','فشل التجهيز (تأكد إن sw.js مرفوع جنب index.html)','Setup failed (make sure sw.js is uploaded next to index.html)']}[bcSW.st]||['⏳','','' ];return m[0]+' '+lg(m[1],m[2])}
+function swTxt(){if(bcSW.st==='bundled'){var o=+(localStorage.getItem('bc_ov')||0);return '✅ '+lg('الأوفلاين شغال دايماً (اللعبة جوه التطبيق). التحديث بينزل لوحده لما تفتح على نت.','Offline always works (game is inside the app). Updates download by themselves when you are online.')+' • '+lg('النسخة: ','Version: ')+BCV+(o>BCV?' → '+o:'')}var m={pending:['⏳','بيجهز الأوفلاين... خليك على النت شوية','Preparing offline...'],reg:['⏳','بيجهز الأوفلاين... خليك على النت شوية','Preparing offline...'],ready:['✅','جاهز: تقدر تلعب من غير نت','Ready: you can play without internet'],file:['⚪','مش متاح هنا (افتح اللعبة من الرابط)','Not available here (open from the web link)'],nosup:['❌','المتصفح ده مش بيدعم الأوفلاين','This browser does not support offline'],fail:['❌','فشل التجهيز (تأكد إن sw.js مرفوع جنب index.html)','Setup failed (make sure sw.js is uploaded next to index.html)']}[bcSW.st]||['⏳','','' ];return m[0]+' '+lg(m[1],m[2])}
 setInterval(function(){var e=$('swst');if(bcSW.st==='reg'||bcSW.st==='pending')swPoll();if(e)e.textContent=swTxt()},1500);
 swInit();
 function expTip(){try{
@@ -1174,7 +1195,7 @@ function expTip(){try{
  localStorage.setItem('bc_exp37','1');
  openOv('<h2 style="text-align:center">📤 صدّر حفظك قبل التحديث</h2><div class="card" style="line-height:1.9">'+lg('الحفظ القديم مش بينتقل لوحده لما تنقل لنسخة جديدة من التطبيق. اضغط "تصدير الحفظ" وانسخ الكود واحفظه عندك (في واتساب مثلاً)، وبعد ما تثبت النسخة الجديدة افتح "استيراد الحفظ" والصق الكود.','Your old save does not carry over by itself to a new build of the app. Tap "Export save", copy the code and keep it, then paste it into "Import save" in the new build.')+'</div><div class="row" style="justify-content:center;margin-top:10px"><button class="go" data-act="exp">'+lg('تصدير الحفظ دلوقتي','Export my save now')+'</button><button data-act="closeov">'+lg('تمام، فهمت','Got it')+'</button></div>');
 }catch(e){}}
-function whatsNew(){try{var k='cr7mgr_lastver',lv=+(localStorage.getItem(k)||0);localStorage.setItem(k,String(BCV));if(lv&&lv<BCV&&S&&!S.fresh){openOv('<h2 style="text-align:center">🎉 '+lg('جديد في نسخة ','New in version ')+BCV+'</h2><div class="card" style="line-height:1.9">'+lg('📴 اللعبة بقت بتشتغل من غير نت! افتحها مرة واحدة على النت وبعدها تشتغل أوفلاين، وأي تحديث بينزل لوحده لما تفتح على نت. شوف الحالة في الإعدادات. وكل حاجة من نسخة 37 زي ما هي.','📴 The game now works offline! Open it once online, then it runs without internet and updates itself when you are online. See the status in Settings. Everything from version 37 is unchanged.')+'</div><div class="row" style="justify-content:center;margin-top:12px"><button class="go" data-act="closeov">'+lg('تمام','OK')+'</button></div>')}}catch(e){}}
+function whatsNew(){try{var k='cr7mgr_lastver',lv=+(localStorage.getItem(k)||0);localStorage.setItem(k,String(BCV));if(lv&&lv<BCV&&S&&!S.fresh){openOv('<h2 style="text-align:center">🎉 '+lg('جديد في نسخة ','New in version ')+BCV+'</h2><div class="card" style="line-height:1.9">'+lg('🎉 التحديث التلقائي اشتغل! النسخة دي نزلت لوحدها من GitHub من غير ما تبني APK جديد. شوف سطر النسخة في الإعدادات. وكل حاجة من نسخة 39 زي ما هي.','🎉 Auto-update worked! This build downloaded itself from GitHub without a new APK. See the version line in Settings. Everything from version 39 is unchanged.')+'</div><div class="row" style="justify-content:center;margin-top:12px"><button class="go" data-act="closeov">'+lg('تمام','OK')+'</button></div>')}}catch(e){}}
 /* ===== MP: shared same-WiFi (WebRTC, no server) + menu module ===== */
 var MP=(function(){
 var css='.mpm{margin:14px 0}.mpm .mr{display:flex;gap:10px;margin:10px 0}.mpm button{flex:1;border:0;border-radius:18px;padding:16px 8px;font-size:19px;font-weight:900;font-family:inherit;color:#fff;box-shadow:0 5px 0 #0006,0 8px 14px #0005;cursor:pointer}'
@@ -1502,13 +1523,13 @@ function acSeg(){var T=[['ac','🏫','الناشئين','Academy'],['sc','🔎',
  return '<div class="mgseg">'+T.map(function(x){return '<button class="sm'+(atab===x[0]?' sel':'')+'" data-act="acsub" data-k="'+x[0]+'"><span>'+x[1]+'</span>'+lg(x[2],x[3])+'</button>'}).join('')+'</div>'}
 
 // ================= INIT =================
-load();applyLang();setTimeout(function(){bcCheck.last=Date.now();bcCheck();whatsNew()},2500);setTimeout(expTip,9000);setTimeout(expTip,25000);setTimeout(expTip,70000);
+load();applyLang();setTimeout(function(){bcCheck.last=Date.now();bcCheck();whatsNew()},2500);setTimeout(function(){try{localStorage.setItem('bc_ok',String(BCV))}catch(e){}},5000);setTimeout(expTip,9000);setTimeout(expTip,25000);setTimeout(expTip,70000);
 if(S){fixSlots();render()}else{S=newState(0);S.fresh=true;$('ttl').textContent=lg('★ مدير كورة ★','★ Football Manager ★');pickClub(true)}
 window.__m={newCup:newCup,cupStep:cupStep,cupFix:cupFix,afterMine:afterMine,genOffer:genOffer,tab:function(){return tab},cups:function(){return S.cups},OLDN:OLDN,V4B:V4B,NEWBASE:NEWBASE,cupSel:cupSel,canJoin:canJoin,CUPS:CUPS,tot:tot,PHOTOS:PHOTOS,ST:ST,tickMs:tickMs,tr:tr,S:function(){return S},P:P,CL:CL,FIX:FX,G:G,strength:strength,clubStr:clubStr,simMatch:simMatch,teamOf:teamOf,applyRes:applyRes,sorted:sorted,val:val,render:render,setTab:function(t){tab=t},setClub:setClub,finish:finishMatch,endSeason:endSeason,doSell:doSell,doBuy:doBuy,initTbl:initTbl,newSeason:newSeason,askPrice:askPrice,bestSlots:bestSlots,state:function(x){S=x}};
 })();
-</script>
+</script><script>(function(){if(window.__bcHold)return;var s=document.getElementById("bcg1"),e=document.createElement("script");e.text=s.text;document.head.appendChild(e)})()</script>
 <div id="intro"><div class="ring"></div><div class="ring r2"></div><button class="lang" id="ilang">EN</button><div class="ball">⚽🏆</div><h1 id="ittl"></h1><div class="tag" id="itag"></div><div class="ib"><button class="go2" id="igo"></button><button id="inew" style="display:none"></button></div><div class="sm2" id="iai"></div></div>
-<script>(function(){var el=function(i){return document.getElementById(i)},I=el('intro');
+<script type="text/bcg" id="bcg2">(function(){var el=function(i){return document.getElementById(i)},I=el('intro');
 var T={ar:{t:'المدرب الأفضل',g:'ابدأ اللعب',c:'كمّل',n:'لعبة جديدة',n2:'متأكد؟ هيتمسح الحفظ. اضغط تاني',tag:'ابنِ إمبراطوريتك وسيطر على الكورة',ai:'تم الإنشاء بواسطة يوسف • ليست تابعة لأي نادي',l:'EN'},en:{t:'The Best Coach',g:'Start playing',c:'Continue',n:'New game',n2:'Sure? Your save will be erased. Tap again',tag:'Build your empire and rule football',ai:'Created by Yusuf • not affiliated with any club',l:'عربي'}};
 var lang='ar',has=false;try{var st=JSON.parse(localStorage.getItem('cr7mgr_set')||'null');if(st&&st.lang==='en')lang='en'}catch(e){}
 try{var sv=JSON.parse(localStorage.getItem('cr7mgr_v3')||'null');has=!!(sv&&sv.club)}catch(e){}
@@ -1517,5 +1538,5 @@ paint();
 el('ilang').onclick=function(){lang=lang==='ar'?'en':'ar';try{var s=JSON.parse(localStorage.getItem('cr7mgr_set')||'{}')||{};s.lang=lang;localStorage.setItem('cr7mgr_set',JSON.stringify(s))}catch(e){}location.reload()};
 el('igo').onclick=function(){I.classList.add('out');setTimeout(function(){I.style.display='none'},520)};
 el('inew').onclick=function(){var n=el('inew');if(n.dataset.s!=='1'){n.dataset.s='1';n.textContent=T[lang].n2;setTimeout(function(){n.dataset.s='';n.textContent=T[lang].n},3500);return}try{localStorage.removeItem('cr7mgr_v3')}catch(e){}location.reload()};
-})()</script></body>
+})()</script><script>(function(){if(window.__bcHold)return;var s=document.getElementById("bcg2"),e=document.createElement("script");e.text=s.text;document.head.appendChild(e)})()</script></body>
 </html>
